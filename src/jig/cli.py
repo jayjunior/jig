@@ -135,6 +135,8 @@ def fetch_github_skill(repo: str, sub_path: str, ref: str, dst: Path) -> None:
 
         if extracted == 0:
             raise FileNotFoundError(f"No files found at '{sub_path}' in {repo}@{ref}")
+        if not (tmp_dst / "SKILL.md").exists():
+            raise FileNotFoundError(f"No SKILL.md at root of '{sub_path}' in {repo}@{ref}")
 
         if dst.exists():
             shutil.rmtree(dst)

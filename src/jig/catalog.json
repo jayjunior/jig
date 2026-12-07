@@ -43,7 +43,7 @@
     {
       "name": "modern-web-guidance",
       "repo": "googlechrome/modern-web-guidance",
-      "path": "skills",
+      "path": "skills/modern-web-guidance",
       "ref": "main"
     },
     {

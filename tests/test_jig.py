@@ -132,6 +132,12 @@ class TestJig(unittest.TestCase):
             self.assertEqual((dst / "SKILL.md").read_text(encoding="utf-8"), "# demo\n")
             self.assertFalse((Path(tmp) / "escape.txt").exists())
 
+            nested_dst = Path(tmp) / "skills" / "wrong"
+            with mock.patch("urllib.request.urlopen", return_value=_Resp()):
+                with self.assertRaises(FileNotFoundError):
+                    cli.fetch_github_skill("owner/repo", "skills", "abc123", nested_dst)
+            self.assertFalse(nested_dst.exists())
+
     def test_hooks_execution(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
