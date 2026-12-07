@@ -17,3 +17,4 @@ description: Onboard an existing repository into jig by detecting its stack, com
 5. **Suggest packs & deterministic upgrades (opt-in only):**
    - Suggest applicable `jig` packs (e.g., `jig update --pack web,security`) based on the detected stack.
    - Note any missing lightweight deterministic checks (e.g., formatter, typecheck, secret scan) the user may want to add later—never install heavy tools automatically.
+   - Briefly mention lightweight deterministic tools worth wiring into `justfile` for the chosen stack (linter, typechecker, test runner,end to end testing , building , sanitizing , etc.. ) install tools accepted by the user and extend the just file ,register new tools to the already present categories (`check`, `test`, `fmt`, `dev`, `setup`). avoid installing heavy tools unprompted.
