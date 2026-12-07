@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "jig"
+version = "0.1.0"
+description = "Lightweight, harness-agnostic agentic project scaffolding"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+jig = "jig.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/jig"]

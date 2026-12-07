@@ -1,0 +1,62 @@
+{
+  "core": [
+    {
+      "name": "ponytail",
+      "repo": "DietrichGebert/ponytail",
+      "path": "skills/ponytail",
+      "ref": "main"
+    },
+    {
+      "name": "ponytail-review",
+      "repo": "DietrichGebert/ponytail",
+      "path": "skills/ponytail-review",
+      "ref": "main"
+    },
+    {
+      "name": "systematic-debugging",
+      "repo": "obra/superpowers",
+      "path": "skills/systematic-debugging",
+      "ref": "main"
+    },
+    {
+      "name": "verification-before-completion",
+      "repo": "obra/superpowers",
+      "path": "skills/verification-before-completion",
+      "ref": "main"
+    },
+    {
+      "name": "skill-creator",
+      "repo": "anthropics/skills",
+      "path": "skills/skill-creator",
+      "ref": "main"
+    }
+  ],
+  "security": [
+    {
+      "name": "differential-review",
+      "repo": "trailofbits/skills",
+      "path": "plugins/differential-review/skills/differential-review",
+      "ref": "main"
+    }
+  ],
+  "web": [
+    {
+      "name": "modern-web-guidance",
+      "repo": "googlechrome/modern-web-guidance",
+      "path": "skills",
+      "ref": "main"
+    },
+    {
+      "name": "frontend-design",
+      "repo": "anthropics/skills",
+      "path": "skills/frontend-design",
+      "ref": "main"
+    },
+    {
+      "name": "webapp-testing",
+      "repo": "anthropics/skills",
+      "path": "skills/webapp-testing",
+      "ref": "main"
+    }
+  ]
+}

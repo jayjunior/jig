@@ -1,0 +1,24 @@
+set fallback
+
+default:
+    @just --list
+
+# Fast checks: lint, typecheck, static checks (filled in by /shape or /adopt)
+check:
+    @echo "check: not configured yet (run /shape or /adopt)"
+
+# Run the test suite
+test:
+    @echo "test: not configured yet (run /shape or /adopt)"
+
+# Format files (accepts optional file paths for post-edit hooks)
+fmt *FILES:
+    @true
+
+# Start local development server / runner
+dev:
+    @echo "dev: not configured yet (run /shape or /adopt)"
+
+# Prepare a fresh checkout or git worktree (install deps, env template)
+setup:
+    @echo "setup: not configured yet (run /shape or /adopt)"
