@@ -57,8 +57,8 @@ class TestJig(unittest.TestCase):
             (custom_skill / "SKILL.md").write_text("---\nname: repo-local\n---\ncustom\n", encoding="utf-8")
             (root / ".agents" / "agents" / "reviewer.md").write_text("tampered\n", encoding="utf-8")
 
-            # Drop web pack on update: removes web skills, refreshes kernel, preserves userland & custom skill.
-            rc = _run_cmd(["update", "--pack", "none", "--path", str(root)])
+            # Adding a pack via update appends it without touching existing packs, userland, or custom skills.
+            rc = _run_cmd(["update", "--pack", "security", "--path", str(root)])
             self.assertEqual(rc, 0)
 
             self.assertEqual((root / "AGENTS.md").read_text(encoding="utf-8"), "# Custom agents\n")
@@ -66,12 +66,27 @@ class TestJig(unittest.TestCase):
             self.assertTrue((custom_skill / "SKILL.md").exists())
             self.assertNotEqual((root / ".agents" / "agents" / "reviewer.md").read_text(encoding="utf-8"), "tampered\n")
 
+            self.assertTrue((root / ".agents" / "skills" / "modern-web-guidance" / "SKILL.md").exists())
+            self.assertTrue((root / ".agents" / "skills" / "differential-review" / "SKILL.md").exists())
+            self.assertTrue((root / ".agents" / "skills" / "ponytail" / "SKILL.md").exists())
+            manifest = json.loads((root / ".agents" / "jig_manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["installed_packs"], ["core", "web", "security"])
+            self.assertEqual(manifest["available_packs"], list(cli.load_catalog()))
+
+            # Removing a pack from jig_manifest.json reconciles stale skills out of .agents and .claude,
+            # and available_packs refreshes when the catalog gains a new pack.
+            manifest["installed_packs"] = ["core", "security"]
+            (root / ".agents" / "jig_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            extended_catalog = {**cli.load_catalog(), "data": []}
+            with mock.patch("jig.cli.load_catalog", return_value=extended_catalog):
+                _run_cmd(["update", "--path", str(root)])
             self.assertFalse((root / ".agents" / "skills" / "modern-web-guidance").exists())
             self.assertFalse((root / ".claude" / "skills" / "modern-web-guidance").exists())
-            self.assertTrue((root / ".agents" / "skills" / "ponytail" / "SKILL.md").exists())
+            self.assertTrue((root / ".agents" / "skills" / "differential-review" / "SKILL.md").exists())
+            updated_manifest = json.loads((root / ".agents" / "jig_manifest.json").read_text(encoding="utf-8"))
+            self.assertIn("data", updated_manifest["available_packs"])
 
             # Hook registration must be idempotent across repeated updates.
-            _run_cmd(["update", "--path", str(root)])
             claude_settings = json.loads((root / ".claude" / "settings.json").read_text(encoding="utf-8"))
             self.assertEqual(len(claude_settings["hooks"]["SessionStart"]), 1)
             self.assertEqual(len(claude_settings["hooks"]["PostToolUse"]), 1)

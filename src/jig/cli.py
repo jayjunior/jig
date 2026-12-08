@@ -267,7 +267,7 @@ def cmd_init(args: argparse.Namespace, fetcher=fetch_github_skill) -> int:
             for h in _resolve_harnesses(args.harness, False):
                 if h not in harnesses:
                     harnesses.append(h)
-        packs = list(existing.get("packs", ["core"]))
+        packs = list(existing.get("installed_packs", existing.get("packs", ["core"])))
         if args.pack is not None:
             for p in _resolve_packs(args.pack, catalog, False):
                 if p not in packs:
@@ -287,7 +287,8 @@ def cmd_init(args: argparse.Namespace, fetcher=fetch_github_skill) -> int:
     _save_manifest(root, {
         "version": __version__,
         "harnesses": harnesses,
-        "packs": packs,
+        "installed_packs": packs,
+        "available_packs": list(catalog),
         "managed_skills": managed,
     })
 
@@ -310,22 +311,25 @@ def cmd_update(args: argparse.Namespace, fetcher=fetch_github_skill) -> int:
 
     catalog = load_catalog()
     harnesses = list(manifest.get("harnesses", []))
-    packs = (
-        _resolve_packs(args.pack, catalog, False)
-        if args.pack is not None
-        else list(dict.fromkeys(["core", *manifest.get("packs", ["core"])]))
-    )
+    packs = list(dict.fromkeys(["core", *manifest.get("installed_packs", manifest.get("packs", ["core"]))]))
+    if args.pack is not None:
+        for p in _resolve_packs(args.pack, catalog, False):
+            if p not in packs:
+                packs.append(p)
     prev_managed = manifest.get("managed_skills", {})
 
     install_kernel(root)
     managed, removed, warnings = reconcile_packs(
         root, packs, prev_managed, catalog, offline=args.offline, fetcher=fetcher
     )
+    prev_available = manifest.get("available_packs")
+    available_packs = list(catalog)
     notes = sync_harnesses(root, harnesses, removed)
     _save_manifest(root, {
         "version": __version__,
         "harnesses": harnesses,
-        "packs": packs,
+        "installed_packs": packs,
+        "available_packs": available_packs,
         "managed_skills": managed,
     })
 
@@ -333,6 +337,10 @@ def cmd_update(args: argparse.Namespace, fetcher=fetch_github_skill) -> int:
         print(f"warning: {msg}", file=sys.stderr)
 
     print(f"jig updated to v{__version__} (packs: {', '.join(packs)}; harnesses: {', '.join(harnesses) or 'none'})")
+    if prev_available is not None:
+        new_packs = [p for p in available_packs if p not in prev_available and p not in packs]
+        if new_packs:
+            print(f"New packs available: {', '.join(new_packs)} (add with 'jig update --pack ...')")
     return 0
 
 
@@ -349,7 +357,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_init.set_defaults(func=cmd_init)
 
     p_upd = sub.add_parser("update", help="Refresh kernel files, subscribed packs, and harness wiring")
-    p_upd.add_argument("--pack", help="Replace subscribed optional packs (core is always included)")
+    p_upd.add_argument("--pack", help="Add optional skill packs to existing subscriptions")
     p_upd.add_argument("--offline", action="store_true", help="Skip downloading external catalog skills")
     p_upd.add_argument("--path", default=".", help="Target project directory (default: .)")
     p_upd.set_defaults(func=cmd_update)
