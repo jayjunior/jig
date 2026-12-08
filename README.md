@@ -114,7 +114,7 @@ jig update
 jig update --pack web,security
 
 # Or pull the latest Jig release and update in one command via uvx
-uvx --refresh --from git+https://github.com/jayjunior/jig jig update [--pack web,security]
+uvx --refresh --from git+https://github.com/jayjunior/jig jig update --pack web,security
 ```
 
 ## Disclaimer
