@@ -71,13 +71,13 @@ jig_lab/                   # Gitignored working space (scratch, plan, features, 
 Run once via `uvx` (no global install):
 
 ```bash
-uvx --from git+https://github.com/<you>/jig jig init
+uvx --from git+https://github.com/jayjunior/jig jig init
 ```
 
 Or install permanently on your `PATH`:
 
 ```bash
-uv tool install git+https://github.com/<you>/jig
+uv tool install git+https://github.com/jayjunior/jig
 jig init
 ```
 
@@ -114,7 +114,7 @@ jig update
 jig update --pack web,security
 
 # Or pull the latest Jig release and update in one command via uvx
-uvx --refresh --from git+https://github.com/<you>/jig jig update [--pack web,security]
+uvx --refresh --from git+https://github.com/jayjunior/jig jig update [--pack web,security]
 ```
 
 ## Disclaimer
