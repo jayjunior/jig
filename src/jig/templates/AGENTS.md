@@ -5,7 +5,7 @@ Source of truth: **the code, the tests, and `.agents/principles.md`**. Files in 
 ## Key Files
 
 - `.agents/principles.md` — purpose, non-goals, constraints, and taste. Read before planning or reviewing.
-- `justfile` — canonical project commands (`check`, `test`, `fmt`, `dev`, `setup`). Run these instead of raw language commands.
+- `justfile` — canonical project commands (`check`, `build`, `test`, `fmt`, `start`, `setup`). Run these instead of raw language commands.
 - `jig_lab/scratch.md` — raw ideas and notes.
 - `jig_lab/plan.md` — living roadmap, rewritten freely.
 - `jig_lab/features/<slug>.md` — short feature briefs.
@@ -20,7 +20,7 @@ Use the skill in `.agents/skills/` matching the task:
 - `/adopt` — onboard an existing repo (detect stack, fill `justfile`, draft `principles.md`).
 - `/spike` — time-boxed experiment on a branch; keep the note, discard throwaway code.
 - `/feature` — brief → quick review → implement → `/verify` → `/review` → update `plan.md` & `decisions.md`.
-- `/verify` — run deterministic checks (`just check`, `just test`) and verify behavior works.
+- `/verify` — run deterministic checks (`just build`, `just check`, `just test`, `just start`) and verify behavior works.
 - `/review` — delegate validation to the fresh-context `reviewer` subagent (`.agents/agents/reviewer.md`).
 - `/evolve` — periodically add/prune skills, rules, and deterministic tooling.
 

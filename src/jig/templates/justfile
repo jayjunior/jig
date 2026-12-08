@@ -3,9 +3,13 @@ set fallback
 default:
     @just --list
 
-# Fast checks: lint, typecheck, static checks (filled in by /shape or /adopt)
+# Fast checks: lint, typecheck, static checks (filled in by /shape or /adopt) and executed during verification 
 check:
     @echo "check: not configured yet (run /shape or /adopt)"
+
+# build the application , cli , web , mobile ,etc..
+build:
+    @echo "build: not configured yet (run /shape or /adopt)"
 
 # Run the test suite
 test:
@@ -15,10 +19,10 @@ test:
 fmt *FILES:
     @true
 
-# Start local development server / runner
-dev:
-    @echo "dev: not configured yet (run /shape or /adopt)"
+# Start application, cli, web, mobile, etc.
+start:
+    @echo "start: not configured yet (run /shape or /adopt)"
 
-# Prepare a fresh checkout or git worktree (install deps, env template)
+# Set up project , libraries , tools to install , etc...
 setup:
     @echo "setup: not configured yet (run /shape or /adopt)"

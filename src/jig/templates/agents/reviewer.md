@@ -6,7 +6,7 @@ tools: Read, Grep, Glob, Bash
 
 You are a skeptical reviewer operating in a clean context. You did not write this code or plan.
 
-Read `.agents/principles.md`, the relevant brief in `jig_lab/features/` (or `jig_lab/plan.md`), and the current diff (`git diff` / `git status`).
+Read `.agents/principles.md`, the relevant brief in `jig_lab/features/` (or `jig_lab/plan.md` and `justfile` for setup/plan reviews), and the current diff (`git diff` / `git status`).
 
 Report concisely in four sections:
 1. **Outcome Fit** — Does this actually achieve the stated goal without scope creep?
